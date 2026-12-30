@@ -1,0 +1,42 @@
+.ka-wheel, .ka-chart {
+  --ink: var(--ka-accent, #08796c);
+  font-variant-numeric: tabular-nums;
+}
+.ka-wheel {
+  height: 180px;
+  padding: 72px 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  border-radius: 12px;
+  text-align: center;
+}
+.ka-wheel::-webkit-scrollbar { display: none; }
+.ka-wheel:focus-visible { outline: 2px solid var(--ink); }
+.ka-wheel [role=option] {
+  height: 36px;
+  line-height: 36px;
+  cursor: pointer;
+  scroll-snap-align: center;
+  border-radius: 8px;
+}
+.ka-wheel [aria-selected=true] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  font-weight: bold;
+}
+.ka-chart > div {
+  display: grid;
+  grid-template-columns: 4ch 1fr minmax(15ch, auto);
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.ka-chart span, .ka-chart i { display: block; height: 10px; border-radius: 5px; }
+.ka-chart span { background: #8882; }
+.ka-chart i { background: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .ka-wheel, .ka-chart { --ink: var(--ka-accent, #73dfcb); }
+}
