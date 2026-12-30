@@ -1,6 +1,6 @@
 # 久美子的动画仓库
 
-[打开网站](https://kumiko-no-anime.space/) · [今日播出](https://kumiko-no-anime.space/#/today) · [动画排行榜](https://kumiko-no-anime.space/#/rank) · [订阅日历](https://kumiko-no-anime.space/#/calendar) · [反馈问题](https://github.com/OumaeKumikoUji/kumiko-anime-web/issues)
+[打开网站](https://kumiko-no-anime.space/) · [组件在线演示](https://oumaekumikouji.github.io/kumiko-anime-web/) · [今日播出](https://kumiko-no-anime.space/#/today) · [动画排行榜](https://kumiko-no-anime.space/#/rank) · [订阅日历](https://kumiko-no-anime.space/#/calendar) · [反馈问题](https://github.com/OumaeKumikoUji/kumiko-anime-web/issues)
 
 今晚追的番几点播？上周看到第几集？想补一部往年的动画，从哪一季开始找？
 
@@ -26,6 +26,8 @@
 ## 开源通用组件（MIT）
 
 本仓库提取并开源了网站中可独立复用的 **4 个零依赖前端 / 工具模块**（原生 ES Modules），附带虚构数据演示页与单元测试，可直接用于其他追番工具或通用 Web 项目。
+
+- **在线体验演示页**：[https://oumaekumikouji.github.io/kumiko-anime-web/](https://oumaekumikouji.github.io/kumiko-anime-web/)（免下载直接试用年份滚轮、评分分布、深夜跨日换算与 ICS 导出）
 
 ### 目录结构
 
