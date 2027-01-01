@@ -1,9 +1,12 @@
 let serial = 0;
 
-export function yearPicker(root, { min, max, value = max, onChange = () => {} }) {
+export function yearPicker(root, { min, max, value = max, onChange = () => {} } = {}) {
   if (![min, max, value].every(Number.isSafeInteger) ||
       min > value || value > max || max - min > 999) {
     throw new RangeError('Expected 1–1000 years and an initial year in range');
+  }
+  if (!root || typeof root.replaceChildren !== 'function') {
+    throw new TypeError('Expected a DOM element');
   }
   const wheel = document.createElement('div');
   const prefix = 'ka-year-' + (++serial) + '-';
@@ -16,6 +19,7 @@ export function yearPicker(root, { min, max, value = max, onChange = () => {} })
     option.id = prefix + i;
     option.textContent = (max - i) + '年';
     option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
     option.addEventListener('click', () => {
       wheel.focus({ preventScroll: true });
       select(i);
@@ -48,7 +52,14 @@ export function yearPicker(root, { min, max, value = max, onChange = () => {} })
     select(index + Math.sign(event.deltaY));
   }, { passive: false });
   wheel.addEventListener('keydown', event => {
-    const keys = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 };
+    const keys = {
+      ArrowDown: index + 1,
+      ArrowUp: index - 1,
+      PageDown: index + 5,
+      PageUp: index - 5,
+      Home: 0,
+      End: options.length - 1,
+    };
     if (!Object.hasOwn(keys, event.key)) return;
     event.preventDefault();
     select(keys[event.key]);

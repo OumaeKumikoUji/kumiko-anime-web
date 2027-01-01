@@ -27,6 +27,9 @@ function icsUtc(date) {
 }
 
 export function buildIcs(items, { name = '放送日历', remind = 0 } = {}) {
+  if (!Array.isArray(items)) {
+    throw new TypeError('Expected an array of events');
+  }
   if (remind !== null && (!Number.isSafeInteger(remind) || remind < 0)) {
     throw new RangeError('Invalid reminder minutes');
   }
@@ -34,7 +37,9 @@ export function buildIcs(items, { name = '放送日历', remind = 0 } = {}) {
     'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(name)];
   const stamp = icsUtc(new Date());
   const seen = new Set();
-  for (const { uid, summary, start, duration = 30 } of items) {
+  for (const item of items) {
+    if (!item || typeof item !== 'object') throw new TypeError('Expected an event object');
+    const { uid, summary, start, duration = 30 } = item;
     if (typeof uid !== 'string' || !uid.trim() || seen.has(uid) || /[\r\n]/.test(uid)) {
       throw new RangeError('Expected a unique single-line uid');
     }
